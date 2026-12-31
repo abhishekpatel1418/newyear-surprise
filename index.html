@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Surprise For You ✨</title>
+
+  <!-- Google Fonts: Premium Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- CSS File Link -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background Effects Layer (Stars, Hearts & Confetti) -->
+  <div id="stars-bg"></div>
+  <div id="floating-elements"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Background Music (Add your own mp3 in assets/music.mp3 later) -->
+  <audio id="bg-music" loop>
+    <source src="assets/bestie.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Floating Music Toggle Button -->
+  <button id="music-btn" class="music-btn" title="Play / Pause Music" aria-label="Toggle music">
+    <span id="music-icon">🎵</span>
+  </button>
+
+  <!-- ==================== 1. WELCOME SCREEN ==================== -->
+  <section id="welcome-screen" class="welcome-screen">
+    <div class="welcome-card">
+      <p class="subtitle">Hey Bestie, I made something special...</p>
+      <h1 class="glow-text">For My Favorite Human ✨</h1>
+      <p class="welcome-note">
+        Is naye saal ki shuruaat ek chhote se digital surprise ke saath. Headphones laga lo aur button par click karo!
+      </p>
+      <button id="open-surprise-btn" class="primary-btn">
+        Open Your Surprise 🎁
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CONTENT (Hidden until opened) ==================== -->
+  <main id="main-content" class="main-content hidden">
+
+    <!-- 2. HERO / CELEBRATION SECTION -->
+    <header class="hero-section reveal">
+      <p class="badge">✨ Special Edition 2027 ✨</p>
+      <h1 class="hero-title glow-text">Happy New Year, Bestie!</h1>
+      <p class="hero-text">
+        Thank you mere saare ups and downs me saath rehne ke liye. Yeh chhota sa page sirf tumhare naam.
+      </p>
+      <a href="#countdown-section" class="scroll-hint">Scroll Down ↓</a>
+    </header>
+
+    <!-- 3. COUNTDOWN SECTION -->
+    <section id="countdown-section" class="section reveal">
+      <h2 class="section-title">Countdown to 2027 🎆</h2>
+      <p class="section-subtitle">Har second aur bhi khaas ho raha hai...</p>
+
+      <div class="countdown-box">
+        <div class="time-card">
+          <span id="days">00</span>
+          <small>Days</small>
+        </div>
+        <div class="time-card">
+          <span id="hours">00</span>
+          <small>Hours</small>
+        </div>
+        <div class="time-card">
+          <span id="minutes">00</span>
+          <small>Minutes</small>
+        </div>
+        <div class="time-card">
+          <span id="seconds">00</span>
+          <small>Seconds</small>
+        </div>
+      </div>
+
+      <div id="celebration-msg" class="big-newyear-card hidden">
+     <p class="ny-tag">🎆 01 JANUARY 2027 • IT'S FINALLY TIME 🎆</p>
+     <h3 class="glow-text">Happy New Year, Bestie! &amp; Thank You So Much ❤️</h3>
+     <p>
+       Pichhle saal ke har hasi, har pagalpan, har late-night talk aur mere saare bure dinon me mera haath thaamne ke liye dil se <strong>Thank You</strong>. Agar tum na hote, to mera yeh safar itna khoobsurat kabhi na hota.
+     </p>
+     <p>
+       Ab saari photos aur tumhara final surprise unlock ho chuka hai—scroll karke sab dekho! Dua hai ki 2027 tumhare liye woh saari khushiyan, sukoon aur success lekar aaye jiske tum asli haqdar ho. Love you hamesha, Best Friend! 💖✨
+     </p>
+   </div>
+    </section>
+
+    <!-- 4. JOURNEY / MEMORIES TIMELINE -->
+    <section id="memories-section" class="section reveal">
+      <h2 class="section-title">Our Journey & Memories 💫</h2>
+      <p class="section-subtitle">Kuch pal jo hamesha yaad rahenge</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="memory-tag">Chapter 1</span>
+            <h3>The First Hello</h3>
+            <p>Jab hum pehli baar mile the, bilkul idea nahi tha ki itni crazy aur strong dosti ho jayegi.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="memory-tag">Chapter 2</span>
+            <h3>Endless Laughs & Late Talks</h3>
+            <p>Woh random calls, bina matlab ki baatein, aur hasi jo rukne ka naam nahi leti thi.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="memory-tag">Chapter 3</span>
+            <h3>Always Having Each Other's Back</h3>
+            <p>Mushkil din ho ya celebration, tum hamesha ek constant support bankar saath rahe.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PHOTO GALLERY -->
+    <section id="gallery-section" class="section reveal">
+      <h2 class="section-title">Our Favorite Moments 📸</h2>
+      <p class="section-subtitle">In photos ko apni photos se replace karna (main sikhaunga!)</p>
+
+      <div class="gallery-grid">
+     <div class="photo-card locked">
+       <img src="assets/photo1.jpeg" alt="Memory 1" onerror="this.src='https://picsum.photos/500/600?random=1'" />
+       <div class="lock-overlay"><span>🔒</span><small>Unlocks on New Year</small></div>
+       <div class="photo-caption">Best Day Ever ✨</div>
+     </div>
+     <div class="photo-card locked">
+       <img src="assets/photo2.jpeg" alt="Memory 2" onerror="this.src='https://picsum.photos/500/600?random=2'" />
+       <div class="lock-overlay"><span>🔒</span><small>Unlocks on New Year</small></div>
+       <div class="photo-caption">Pure Chaos & Fun 😄</div>
+     </div>
+     <div class="photo-card locked">
+       <img src="assets/photo3.jpeg" alt="Memory 3" onerror="this.src='https://picsum.photos/500/600?random=3'" />
+       <div class="lock-overlay"><span>🔒</span><small>Unlocks on New Year</small></div>
+       <div class="photo-caption">Unforgettable Vibes 💫</div>
+     </div>
+     <div class="photo-card locked">
+       <img src="assets/photo4.jpeg" alt="Memory 4" onerror="this.src='https://picsum.photos/500/600?random=4'" />
+       <div class="lock-overlay"><span>🔒</span><small>Unlocks on New Year</small></div>
+       <div class="photo-caption">Forever Grateful ❤️</div>
+     </div>
+   </div>
+    </section>
+
+    <!-- 6. PERSONAL LETTER SECTION -->
+    <section id="letter-section" class="section reveal">
+      <h2 class="section-title">A Letter For You 💌</h2>
+
+      <div class="letter-card">
+        <p class="letter-greeting">Dear Best Friend,</p>
+        <p>
+          Main shayad har roz bol nahi paata, lekin tum meri life ke sabse precious logon me se ek ho. Har mushkil waqt me tumhara "sab theek ho jayega" kehna aur har chhoti khushi ko double kar dena—yeh sab mere liye bahut matter karta hai.
+        </p>
+        <p>
+          Is naye saal 2027 me meri yahi dua hai ki tumhe woh saari khushiyan, success aur peace mile jiske tum haqdar ho. Chahe jitne bhi busy ho jayein, hamari dosti hamesha aisi hi rahe.
+        </p>
+        <p class="letter-sign">
+          Always cheering for you,<br />
+          <span>Tumhara Best Friend ❤️</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 7. FINAL SURPRISE MESSAGE -->
+    <section id="final-section" class="section final-section reveal">
+      <h2 class="section-title">One Last Thing... 🎁</h2>
+      <p class="section-subtitle">Niche diye button par click karo aur magic dekho!</p>
+
+      <button id="final-surprise-btn" class="primary-btn locked-btn" disabled>
+     🔒 Surprise Unlocks at 12:00 AM
+   </button>
+
+      <div id="final-message-box" class="final-message-box hidden">
+        <h3 class="glow-text">You Are Truly Irreplaceable! 💖</h3>
+        <p>
+          Thank you for existing, for listening, and for making life a hundred times brighter. 
+          Here's to 2027 and a lifetime of friendship! 🥂🎆
+        </p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Made with ❤️ specially for you</p>
+    </footer>
+
+  </main>
+
+  <!-- JavaScript File Link -->
+  <script src="script.js"></script>
+</body>
+</html>
